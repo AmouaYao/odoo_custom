@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_container_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <!-- Utilise l'en-tête et pied de page de votre société -->
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center mb-4">
+                            <h4 class="fw-bold">FICHE E-COMMANDE</h4>
+                            <h3 class="text-muted" t-field="o.name"/>
+                        </div>
+                        <!-- ZONE CODE-BARRES (Le plus important pour la caisse) -->
+                        <div class="row mt-4 mb-4">
+                            <div class="col-12 text-center">
+                                <!-- Remplacement de to_text par image_data_uri -->
+                                <img t-if="o.barcode_img" 
+                                    t-att-src="image_data_uri(o.barcode_img)" 
+                                    style="max-width: 300px; height: 100px;"/>
+                                <p class="mt-2" style="letter-spacing: 5px;">
+                                    <strong t-field="o.name"/>
+                                </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+                            </div>
+                        </div>
+
+                        <hr/>
+
+                        <!-- Infos Rayonniste et Société -->
+                        <div class="row mb-4">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+                            <div class="col-6 mb-4">
+                                <strong>Responsable :</strong> <span t-field="o.user_id"/><br/>
+                                <strong>Date :</strong> <span t-field="o.create_date" t-options='{"widget": "datetime"}'/>
+                            </div>
+                            <div class="col-4">
+                                <strong>Client :</strong> <br/>
+                                <span t-field="o.client_id"/><br/>
+                                <strong>Contact :</strong> <br/>
+                                <span t-out="o.client_id.phone or o.client_id.mobile or 'N/A'"/>
+                            </div>
+                            <div class="col-6 text-end">
+                                <strong>Société :</strong> <span t-field="o.company_id"/>
+                            </div>
+                        </div>
+
+                        <!-- Tableau des articles -->
+                        <table class="table table-sm o_main_table">
+                            <thead style="background-color: #f8f9fa;">
+                                <tr>
+                                    <th>Désignation</th>
+                                    <th class="text-end">Quantité</th>
+                                    <th class="text-end">UdM</th>
+                                    <th class="text-end">Prix Unit.</th>
+                                    <th class="text-end">Total HT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="line">
+                                    <tr>
+                                        <td><span t-field="line.product_id.name"/></td>
+                                        <td class="text-end"><span t-field="line.qty"/></td>
+                                        <td class="text-end"><span t-field="line.udm"/></td>
+                                        <td class="text-end"><span t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                        <td class="text-end"><span t-field="line.total_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Bloc des Totaux -->
+                        <div class="row justify-content-end">
+                            <div class="col-4">
+                                <table class="table table-sm border-top-0">
+                                    <tr>
+                                        <td>Sous-total HT</td>
+                                        <td class="text-end"><span t-field="o.amount_untaxed"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>TVA (18%)</td>
+                                        <td class="text-end"><span t-field="o.amount_tax"/></td>
+                                    </tr>
+                                    <tr class="border-black fw-bold" style="font-size: 1.2em;">
+                                        <td>TOTAL TTC</td>
+                                        <td class="text-end"><span t-field="o.amount_total"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Pied de page interne -->
+                        <div class="mt-5 text-center" style="font-style: italic; color: #7f8c8d;">
+                            <p>Veuillez présenter ce document à la caisse pour procéder au paiement.</p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

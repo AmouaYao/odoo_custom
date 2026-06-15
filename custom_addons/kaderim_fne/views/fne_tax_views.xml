@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue arbre pour les taxes FNE -->
+    <record id="view_fne_tax_tree" model="ir.ui.view">
+        <field name="name">fne.tax.tree</field>
+        <field name="model">fne.tax</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="amount"/>
+                <field name="active" widget="boolean_button"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue formulaire pour les taxes FNE -->
+    <record id="view_fne_tax_form" model="ir.ui.view">
+        <field name="name">fne.tax.form</field>
+        <field name="model">fne.tax</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="code" required="1"/>
+                            <field name="amount" required="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="description" nolabel="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_fne_tax" model="ir.actions.act_window">
+        <field name="name">Taxes FNE</field>
+        <field name="res_model">fne.tax</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active', '=', True)]</field>
+    </record>
+</odoo>

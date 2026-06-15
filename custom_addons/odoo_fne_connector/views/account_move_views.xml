@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_fne" model="ir.ui.view">
+        <field name="name">account.move.form.fne</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ajouter un onglet FNE -->
+            <xpath expr="//notebook" position="inside">
+                <page string="FNE" name="fne_info">
+                    <group>
+                        <group string="Statut FNE">
+                            <field name="fne_sent" readonly="1"/>
+                            <field name="fne_sent_date" readonly="1"/>
+                            <field name="fne_reference" readonly="1"/>
+                            <field name="fne_token" readonly="1"/>
+                            <field name="fne_balance_sticker" readonly="1"/>
+                        </group>
+                        <group string="QR Code">
+                            <field name="fne_qr_code" widget="qr_code" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Alertes" invisible="not fne_warning">
+                        <field name="fne_warning" readonly="1"/>
+                    </group>
+                    
+                    <group string="Erreurs" invisible="not fne_error">
+                        <field name="fne_error" readonly="1" class="text-danger"/>
+                    </group>
+                    
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_retry_fne" 
+                                type="object" 
+                                string="Renvoyer à FNE"
+                                class="oe_stat_button"
+                                icon="fa-refresh"
+                                invisible="state == 'posted'"/>
+                    </div>
+                </page>
+            </xpath>
+            
+        </field>
+    </record>
+</odoo>  

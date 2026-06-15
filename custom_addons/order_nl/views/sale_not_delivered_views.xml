@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?> 
+<odoo>
+    <!-- Vue Tree des produits non livrés -->
+    <record id="view_not_delivered_tree" model="ir.ui.view">
+        <field name="name">stock.move.not.delivered.tree</field>
+        <field name="model">stock.move</field>
+        <field name="arch" type="xml">
+            <tree string="Produits non livrés">
+                <field name="picking_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="product_uom_qty" string="Qté commandée"/>
+                <field name="quantity" string="Qté livrée"/>
+                <field name="qty_remaining" string="Qté restante"/>
+                <field name="product_uom"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action pour ouvrir la vue -->
+    <record id="action_products_not_delivered" model="ir.actions.act_window">
+        <field name="name">Produits non livrés</field>
+        <field name="res_model">stock.move</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_not_fully_delivered', '=', True)]</field>
+        <field name="help">Liste des produits commandés mais non encore livrés.</field>
+    </record>
+
+    <!-- Menu principal -->
+    <menuitem id="menu_non_delivered_root"
+              name="Non Livrés"
+              parent="sale.menu_sale_order"/>
+
+    <!-- Menu spécifique pour les produits non livrés -->
+    <menuitem id="menu_products_not_delivered"
+              name="Produits non livrés"
+              parent="menu_non_delivered_root"
+              action="action_products_not_delivered"/>
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fne_config_user,fne.config.user,model_fne_config,group_fne_user,1,0,0,0
+access_fne_config_manager,fne.config.manager,model_fne_config,group_fne_manager,1,1,1,1
+access_fne_invoice_user,fne.invoice.user,model_fne_invoice,group_fne_user,1,1,1,0
+access_fne_invoice_manager,fne.invoice.manager,model_fne_invoice,group_fne_manager,1,1,1,1
+access_fne_tax_user,fne.tax.user,model_fne_tax,group_fne_user,1,0,0,0
+access_fne_tax_manager,fne.tax.manager,model_fne_tax,group_fne_manager,1,1,1,1
+access_fne_invoice_line_user,fne.invoice.line.user,model_fne_invoice_line,group_fne_user,1,1,1,0
+access_fne_invoice_line_manager,fne.invoice.line.manager,model_fne_invoice_line,group_fne_manager,1,1,1,1
+access_fne_custom_tax_user,fne.custom.tax.user,model_fne_custom_tax,group_fne_user,1,1,1,0
+access_fne_custom_tax_manager,fne.custom.tax.manager,model_fne_custom_tax,group_fne_manager,1,1,1,1
+access_fne_custom_tax_line_user,fne.custom.tax.line.user,model_fne_custom_tax_line,group_fne_user,1,1,1,0
+access_fne_custom_tax_line_manager,fne.custom.tax.line.manager,model_fne_custom_tax_line,group_fne_manager,1,1,1,1

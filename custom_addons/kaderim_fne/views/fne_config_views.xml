@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fne_config_tree" model="ir.ui.view">
+        <field name="name">fne.config.tree</field>
+        <field name="model">fne.config</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="ncc"/>
+                <field name="environment"/>
+                <field name="is_configured" widget="boolean_button"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_fne_config_form" model="ir.ui.view">
+        <field name="name">fne.config.form</field>
+        <field name="model">fne.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- Première ligne : Tests principaux -->
+                    <group>
+                        <button name="action_test_connection" type="object" string="Test Connexion" class="btn-primary"/>
+                        <button name="action_test_api_call" type="object" string="Test API" class="btn-warning"/>
+                        <button name="action_test_full_integration" type="object" string="Test Complet" class="btn-success"/>
+                    </group>
+                    
+                    <!-- Deuxième ligne : Outils -->
+                    <group>
+                        <button name="action_sync_sticker_balance" type="object" string="Balance" class="btn-secondary"/>
+                        <button name="action_debug_config" type="object" string="Debug" class="btn-info"/>
+                    </group>
+                    
+                    <field name="is_configured" widget="boolean_button" class="oe_right"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Configuration Générale">
+                            <field name="name" required="1"/>
+                            <field name="company_id" required="1"/>
+                            <field name="ncc" required="1"/>
+                            <field name="environment" required="1" widget="radio"/>
+                        </group>
+                        <group string="Paramètres API">
+                            <field name="test_url" required="1"/>
+                            <field name="prod_url"/>
+                            <field name="api_key" password="True"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Automatisation">
+                        <field name="auto_send"/>
+                        <field name="point_of_sale" required="1"/>
+                        <field name="establishment" required="1"/>
+                        <field name="default_payment_method"/>
+                        <field name="default_template"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fne_config" model="ir.actions.act_window">
+        <field name="name">Configuration FNE</field>
+        <field name="res_model">fne.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

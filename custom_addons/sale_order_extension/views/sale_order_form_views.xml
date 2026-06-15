@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bouton Encaisser dans le formulaire -->
+    <record id="view_sale_order_form_inherit_payment" model="ir.ui.view">
+        <field name="name">sale.order.form.payment.wizard</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_payment_wizard"
+                        type="object"
+                        string="Encaisser"
+                        class="oe_highlight"
+                        invisible="state in ('draft', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Ajout d'un champ dans la liste des commandes -->
+    <record id="view_sale_order_tree_inherit_payment" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.payment</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="total_paid" widget="monetary"/>
+                <field name="balance_due" widget="monetary"/>
+                <field name="is_sold" 
+                    widget="badge"
+                    decoration-success="is_sold == 'complete_sold'"
+                    decoration-warning="is_sold == 'partial_sold'"
+                    decoration-muted="is_sold == 'no_sold'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_sale_order_payment" model="ir.actions.act_window">
+        <field name="name">Paiements</field>
+        <field name="res_model">sale.order.payment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Sous-menu dans Commandes -->
+    <menuitem id="menu_sale_order_payment"
+            name="Liste des Encaissements"
+            parent="sale.sale_order_menu"
+            action="action_sale_order_payment"
+            sequence="10"/>
+</odoo>

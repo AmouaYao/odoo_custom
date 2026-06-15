@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue Tree (Liste) -->
+    <record id="view_avoirs_pos_tree" model="ir.ui.view">
+        <field name="name">avoirs.points.of.sales.tree</field>
+        <field name="model">avoirs.points.of.sales</field>
+        <field name="arch" type="xml">
+            <tree string="Avoirs Clients" create="false" delete="false">
+                <field name="date_order"/>
+                <field name="pos_reference"/>
+                <field name="caissier"/>
+                <field name="product_name"/>
+                <field name="qty" decoration-danger="qty &lt; 0"/>
+                <field name="price_unit" widget="monetary"/>
+                <field name="price_subtotal_incl" widget="monetary" sum="Total" decoration-danger="qty &lt; 0"/>
+                <field name="session_name"/>
+                <field name="caisse"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue Form (Formulaire) -->
+    <record id="view_avoirs_pos_form" model="ir.ui.view">
+        <field name="name">avoirs.points.of.sales.form</field>
+        <field name="model">avoirs.points.of.sales</field>
+        <field name="arch" type="xml">
+            <form string="Avoir Client" create="false" delete="false">
+                <sheet>
+                    <group>
+                        <group name="order_info" string="Informations Commande">
+                            <field name="pos_reference" readonly="1"/>
+                            <field name="date_order" readonly="1"/>
+                            <field name="session_name" readonly="1"/>
+                            <field name="caissier" readonly="1"/>
+                            <field name="caisse" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                        </group>
+                        <group name="product_info" string="Informations Produit">
+                            <field name="product_name" readonly="1"/>
+                            <field name="qty" readonly="1"/>
+                            <field name="price_unit" readonly="1" widget="monetary"/>
+                            <field name="price_subtotal_incl" readonly="1" widget="monetary"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Kanban -->
+    <record id="view_avoirs_pos_kanban" model="ir.ui.view">
+        <field name="name">avoirs.points.of.sales.kanban</field>
+        <field name="model">avoirs.points.of.sales</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" create="false" delete="false">
+                <field name="pos_reference"/>
+                <field name="caissier"/>
+                <field name="product_name"/>
+                <field name="price_subtotal_incl"/>
+                <field name="date_order"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="row mb4">
+                                <div class="col-8">
+                                    <strong><field name="pos_reference"/></strong>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <strong><field name="price_subtotal_incl" widget="monetary"/></strong>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <span><field name="product_name"/></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <span class="text-muted">
+                                        <i class="fa fa-user"/> <field name="caissier"/>
+                                    </span>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span class="text-muted">
+                                        <i class="fa fa-clock-o"/> <field name="date_order" widget="datetime"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vue Pivot -->
+    <record id="view_avoirs_pos_pivot" model="ir.ui.view">
+        <field name="name">avoirs.points.of.sales.pivot</field>
+        <field name="model">avoirs.points.of.sales</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des Avoirs">
+                <field name="caissier" type="row"/>
+                <field name="date_order" interval="month" type="col"/>
+                <field name="price_subtotal_incl" type="measure"/>
+                <field name="qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Vue Graph -->
+    <record id="view_avoirs_pos_graph" model="ir.ui.view">
+        <field name="name">avoirs.points.of.sales.graph</field>
+        <field name="model">avoirs.points.of.sales</field>
+        <field name="arch" type="xml">
+            <graph string="Graphique des Avoirs" type="bar">
+                <field name="caissier"/>
+                <field name="price_subtotal_incl" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vue Search -->
+    <record id="view_avoirs_pos_search" model="ir.ui.view">
+        <field name="name">avoirs.points.of.sales.search</field>
+        <field name="model">avoirs.points.of.sales</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Avoirs">
+                <field name="caissier"/>
+                <field name="product_name"/>
+                <field name="pos_reference"/>
+                <field name="date_order"/>
+                <filter string="Aujourd'hui" name="today"
+                    domain="[('date_order', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')),
+                             ('date_order', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Menu -->
+    <record id="action_avoirs_pos" model="ir.actions.act_window">
+        <field name="name">Avoirs Clients</field>
+        <field name="res_model">avoirs.points.of.sales</field>
+        <field name="view_mode">tree,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_avoirs_pos_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucun avoir trouvé
+            </p>
+            <p>
+                Les avoirs clients du point de vente apparaîtront ici.
+                Ce module permet de suivre tous les remboursements et avoirs effectués.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_avoirs_pos"
+    name="Rapports d'Avoirs"
+    parent="point_of_sale.menu_point_of_sale" 
+    action="action_avoirs_pos"
+    sequence="20"/>
+</odoo>

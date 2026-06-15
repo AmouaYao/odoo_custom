@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_container_form" model="ir.ui.view">
+        <field name="name">pos.container.form</field>
+        <field name="model">pos.container</field>
+        <field name="arch" type="xml">
+            <form string="Panier Rayonniste">
+                <header>
+                    <button name="action_validate" string="VALIDER LE PANIER" 
+                            type="object" class="oe_highlight" 
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validated,scanned"/>
+                </header>
+                <sheet>    
+                    <div class="text-center" invisible="state == 'draft'">
+                        <field name="barcode_img" widget="image" class="oe_avatar" style="max-width: 400px;"/>
+                    </div>  
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="user_id" string="Responsable" readonly="1" widget="many2one_avatar_user"/>
+                            <field name="create_date" string="Date"/>
+                        </group>     
+                        <group>
+                            <field name="client_id"/>
+                            <field name="client_phone" string="Contact"/>
+                            <field name="client_email" string="Email"/>
+                        </group>                                                                                                                                                                                                                                             
+                    </group>
+
+                    <notebook class="mt-6">
+                        <page string="Articles à scanner">
+                            <field name="line_ids" readonly="state == 'scanned'">
+                                <tree editable="bottom">
+                                    <!-- INDISPENSABLE : company_id ici pour valider le domaine de product_id -->
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="product_id" options="{'no_create': True}"/>
+                                    <field name="qty"/>
+                                    <field name="udm" readonly="1"/>
+                                    <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    
+                                </tree>
+                            </field>
+
+                            <!-- BLOC DES TOTAUX (HT, TVA, TTC) -->
+                            <group class="oe_subtotal_footer oe_right" name="container_total">
+                                <field name="amount_tax" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                <field name="amount_untaxed" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+                                    <label for="amount_total"/>
+                                </div>
+                                <field name="amount_total" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                            </group>
+                            <div class="oe_clear"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Liste -->
+    <record id="view_pos_container_tree" model="ir.ui.view">
+        <field name="name">pos.container.tree</field>
+        <field name="model">pos.container</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'draft'" decoration-success="state == 'validated'">
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="create_date" string="Date"/>
+                <field name="amount_total" string="Total TTC" widget="monetary"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'validated'" decoration-muted="state == 'scanned'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_pos_container" model="ir.actions.act_window">
+        <field name="name">Conteneurs Rayonnistes</field>
+        <field name="res_model">pos.container</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Préparez votre premier panier client !
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_pos_container_root" name="Panier Clients" sequence="10" web_icon="pos_caisse_flash,static/description/icon.png"/>
+    <menuitem id="menu_pos_container_main" parent="menu_pos_container_root" action="action_pos_container" name="Mes Paniers"/>
+</odoo>

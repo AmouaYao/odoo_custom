@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu principal -->
+    <menuitem id="menu_fne_root" name="FNE" sequence="100"/>
+
+    <!-- =========================
+         SECTION CONFIGURATION
+    ========================== -->
+    <menuitem id="menu_fne_config"
+              name="Configuration"
+              parent="menu_fne_root"
+              sequence="10"/>
+
+    <!-- Action Configuration FNE -->
+    <record id="action_fne_config" model="ir.actions.act_window">
+        <field name="name">Configuration FNE</field>
+        <field name="res_model">fne.config</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <menuitem id="menu_fne_config_settings"
+              name="Configuration FNE"
+              parent="menu_fne_config"
+              action="action_fne_config"
+              sequence="10"/>
+
+    <!-- =========================
+         SECTION FACTURATION
+    ========================== -->
+    <menuitem id="menu_fne_invoicing"
+              name="Facturation"
+              parent="menu_fne_root"
+              sequence="20"/>
+
+    <!-- Action Factures FNE -->
+    <record id="action_fne_invoice" model="ir.actions.act_window">
+        <field name="name">Factures FNE</field>
+        <field name="res_model">fne.invoice</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_fne_invoice"
+              name="Factures FNE"
+              parent="menu_fne_invoicing"
+              action="action_fne_invoice"
+              sequence="10"/>
+</odoo>

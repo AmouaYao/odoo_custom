@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="fne_tax_tva" model="fne.tax">
+            <field name="name">TVA normal - 18%</field>
+            <field name="code">TVA</field>
+            <field name="amount">18.0</field>
+        </record>
+        
+        <record id="fne_tax_tvab" model="fne.tax">
+            <field name="name">TVA réduit - 9%</field>
+            <field name="code">TVAB</field>
+            <field name="amount">9.0</field>
+        </record>
+        
+        <record id="fne_tax_tvac" model="fne.tax">
+            <field name="name">TVA exo convention - 0%</field>
+            <field name="code">TVAC</field>
+            <field name="amount">0.0</field>
+        </record>
+        
+        <record id="fne_tax_tvad" model="fne.tax">
+            <field name="name">TVA exo législatif - 0%</field>
+            <field name="code">TVAD</field>
+            <field name="amount">0.0</field>
+        </record>
+    </data>
+</odoo>

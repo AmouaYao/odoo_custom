@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_report_coverage_stock,access.report.coverage.stock,model_report_coverage_stock,base.group_user,1,1,1,1
+access_coverage_report_wizard,access.coverage.report.wizard,model_coverage_report_wizard,base.group_user,1,1,1,1

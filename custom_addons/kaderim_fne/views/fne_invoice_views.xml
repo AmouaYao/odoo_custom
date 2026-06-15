@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fne_invoice_tree" model="ir.ui.view">
+        <field name="name">fne.invoice.tree</field>
+        <field name="model">fne.invoice</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="state=='validated'" decoration-warning="state=='sent'" decoration-danger="state=='error'">
+                <field name="name"/>
+                <field name="invoice_type"/>
+                <field name="template"/>
+                <field name="client_company_name"/>
+                <field name="state" widget="badge"/>
+                <field name="send_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_fne_invoice_search" model="ir.ui.view">
+        <field name="name">fne.invoice.search</field>
+        <field name="model">fne.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="client_company_name"/>
+                <field name="state"/>
+                <filter string="Validées" name="validated" domain="[('state','=','validated')]"/>
+                <filter string="En Erreur" name="error" domain="[('state','=','error')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fne_invoice_form" model="ir.ui.view">
+        <field name="name">fne.invoice.form</field>
+        <field name="model">fne.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send_to_fne" type="object" string="Envoyer à FNE" 
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_view_qr_code" type="object" string="Voir QR Code" 
+                            class="btn-secondary" invisible="state != 'validated'"/>
+                    <button name="action_reset_to_draft" type="object" string="Réinitialiser" 
+                            class="btn-secondary" invisible="state not in ['error', 'canceled']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Informations Facture">
+                            <field name="invoice_type"/>
+                            <field name="template"/>
+                            <field name="payment_method"/>
+                            <field name="point_of_sale"/>
+                            <field name="establishment"/>
+                        </group>
+                        <group string="Informations Client">
+                            <field name="client_company_name"/>
+                            <field name="client_ncc"/>
+                            <field name="client_phone"/>
+                            <field name="client_email"/>
+                        </group>
+                    </group>
+                    
+                    <field name="fne_invoice_line_ids">
+                        <tree editable="bottom">
+                            <field name="reference"/>
+                            <field name="description"/>
+                            <field name="quantity"/>
+                            <field name="amount"/>
+                            <field name="discount"/>
+                            <field name="measurement_unit"/>
+                        </tree>
+                    </field>
+
+                    <group string="Informations FNE" invisible="state in ['draft', 'canceled']">
+                        <field name="name" readonly="1"/>
+                        <field name="token" readonly="1"/>
+                        <field name="error_message" readonly="1" invisible="state != 'error'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fne_invoice" model="ir.actions.act_window">
+        <field name="name">Factures FNE</field>
+        <field name="res_model">fne.invoice</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

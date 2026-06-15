@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- VUE DE L'ASSISTANT (Le pop-up de sélection des dates) -->
+    <record id="view_coverage_report_wizard_form" model="ir.ui.view">
+        <field name="name">coverage.report.wizard.form</field>
+        <field name="model">coverage.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sélectionner la Période d'Analyse">
+                <group>
+                    <group string="Dates de l'Analyse">
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                    <group string="Paramètres">
+                        <field name="couverture_cible"/>
+                        <field name="marge_livraison"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate_report" string="Générer l'Analyse" type="object" class="btn-primary"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION DE L'ASSISTANT -->
+    <record id="action_coverage_report_wizard" model="ir.actions.act_window">
+        <field name="name">Générer Analyse Couverture</field>
+        <field name="res_model">coverage.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field> <!-- Ouvre dans un pop-up -->
+    </record>
+    <!-- VUE SEARCH DU RÉSULTAT -->
+    <record id="view_report_coverage_stock_search" model="ir.ui.view">
+        <field name="name">report.coverage.stock.search</field>
+        <field name="model">report.coverage.stock</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Couverture Stock">
+
+                <field name="product_id"
+                    string="Article / Code Interne"
+                    filter_domain="[
+                        '|',
+                        ('product_id.display_name', 'ilike', self),
+                        ('default_code', 'ilike', self)
+                    ]"/>
+
+                <separator/>
+
+                <filter name="a_commander"
+                        string="À Commander"
+                        domain="[('qte_a_commander', '&gt;', 0)]"/>
+
+                <group expand="0" string="Regrouper par">
+
+                    <filter name="group_product"
+                            string="Article"
+                            context="{'group_by':'product_id'}"/>
+
+                    <filter name="group_code"
+                            string="Code Interne"
+                            context="{'group_by':'default_code'}"/>
+
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- VUE DU RÉSULTAT (Le Tableau final) -->
+    <record id="view_report_coverage_stock_tree" model="ir.ui.view">
+        <field name="name">report.coverage.stock.tree</field>
+        <field name="model">report.coverage.stock</field>
+        <field name="arch" type="xml">
+            <tree string="Résultat de la Couverture"
+                create="false"
+                edit="false"
+                delete="false"
+                decoration-danger="couverture_jours &lt; couverture_cible"
+                decoration-warning="qte_a_commander &gt; 0">
+
+                <field name="default_code" string="Code Interne" optional="show"/>
+                <field name="product_id" string="Article"/>
+                <field name="qty_wh" string="Stock de l'Entrepôt" optional="show"/>
+                <field name="qty_available" string="Stock en magasin" optional="show"/>
+                <field name="stock_reel" string="Stock Réel" optional="show"/>
+                <field name="total_vendu" string="Total Vendu"/>
+                <field name="vmj" string="VMJ" digits="4"/>
+                <field name="couverture_jours" string="Couverture (J)"/>
+                <field name="couverture_cible" string="Cible (J)" optional="show"/>
+                <field name="qte_a_commander" string="Qté à Commander"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- LE MENU PRINCIPAL (Pointe vers l'assistant) -->
+    <menuitem id="menu_coverage_stock"
+              name="Analyse CDS"
+              parent="stock.menu_stock_warehouse_mgmt"
+              sequence="100"
+              action="action_coverage_report_wizard"/>
+
+</odoo>

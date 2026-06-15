@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vue formulaire de configuration FNE -->
+    <record id="view_fne_configuration_form" model="ir.ui.view">
+        <field name="name">fne.configuration.form</field>
+        <field name="model">fne.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Configuration FNE">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <field name="active" widget="boolean_button"
+                               options='{"terminology": "active"}'/>
+                    </div>
+                    
+                    <group>
+                        <group string="Informations générales">
+                            <field name="name"/>
+                            <field name="ncc" placeholder="Ex: 9502363N"/>
+                            <field name="template"/>
+                        </group>
+                        <group string="API FNE">
+                            <field name="api_url" placeholder="https://api-fne.dgi.gouv.ci/v1"/>
+                            <field name="api_key" password="True"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Point de vente">
+                            <field name="establishment" placeholder="Ex: Orange Riviera Mpouto"/>
+                        </group>
+                    </group>
+                    
+                    <div class="alert alert-info" role="alert">
+                        <strong>Note :</strong> Une seule configuration peut être active à la fois.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue liste de configuration FNE -->
+    <record id="view_fne_configuration_tree" model="ir.ui.view">
+        <field name="name">fne.configuration.tree</field>
+        <field name="model">fne.configuration</field>
+        <field name="arch" type="xml">
+            <tree string="Configurations FNE">
+                <field name="name"/>
+                <field name="ncc"/>
+                <field name="establishment"/>
+                <field name="template"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Action menu -->
+    <record id="action_fne_configuration" model="ir.actions.act_window">
+        <field name="name">Configuration FNE</field>
+        <field name="res_model">fne.configuration</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer votre première configuration FNE
+            </p>
+            <p>
+                Configurez les paramètres de connexion à la plateforme FNE
+                de la Direction Générale des Impôts de Côte d'Ivoire.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Menu -->
+    <?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fne_config_wizard_form" model="ir.ui.view">
+        <field name="name">fne.config.wizard.form</field>
+        <field name="model">fne.config.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Configuration FNE">
+                <sheet>
+                    <group>
+                        <group string="Environnement">
+                            <field name="environment" widget="radio" options="{'horizontal': true}"/>
+                            <field name="test_url" required="environment == 'test'"/>
+                            <field name="production_url" required="environment == 'production'"/>
+                        </group>
+                        
+                        <group string="Authentification">
+                            <field name="api_key" password="true" placeholder="Entrez votre Bearer Token FNE..."/>
+                            <div class="alert alert-warning" role="alert">
+                                <strong>Information:</strong> La clé API est disponible dans l'onglet "Paramétrage" de votre espace FNE.
+                            </div>
+                        </group>
+                    </group>
+                    
+                    <group string="Informations Entreprise">
+                        <field name="company_id"/>
+                    </group>
+                    
+                    <group string="Paramètres Obligatoires">
+                        <field name="point_of_sale" placeholder="Ex: Caisse 1, Point de vente principal..."/>
+                        <field name="establishment" placeholder="Ex: Siège social, Agence Abidjan..."/>
+                    </group>
+                    
+                    <group string="Messages">
+                        <field name="commercial_message" placeholder="Message commercial à afficher sur les factures..." nolabel="1"/>
+                    </group>
+
+                    <field name="test_connection" invisible="1"/>
+                    
+                    <!-- Section Test de Connexion -->
+                    <group string="Validation de la Configuration" invisible="not test_connection">
+                        <label for="test_message" string="Résultat du test"/>
+                        <div>
+                            <field name="test_message" readonly="1" nolabel="1"/>
+                        </div>
+                    </group>
+                </sheet>
+                       
+                <footer>
+                    <button 
+                        name="test_fne_connection" 
+                        string="Tester la Connexion" 
+                        type="object" 
+                        class="btn-warning"
+                        invisible="test_connection"
+                    />
+                    <button 
+                        name="save_fne_config" 
+                        string="Sauvegarder la Configuration" 
+                        type="object" 
+                        class="btn-primary"
+                        invisible="environment == 'production' and not test_connection"
+                    />
+                    <button 
+                        name="save_fne_config" 
+                        string="Sauvegarder la Configuration" 
+                        type="object" 
+                        class="btn-primary"
+                        invisible="environment == 'test'"
+                    />
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour ouvrir le wizard -->
+    <record id="action_fne_config_wizard" model="ir.actions.act_window">
+        <field name="name">Configuration FNE</field>
+        <field name="res_model">fne.config.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <!-- Menu racine dans Configuration de la Comptabilité -->
+    <menuitem 
+        id="menu_fne_root"
+        name="FNE"
+        parent="account.menu_finance_configuration"
+        groups="account.group_account_manager"
+        sequence="100"
+    />
+
+    <!-- Sous-menu avec l'action du wizard -->
+    <menuitem 
+        id="menu_fne_config" 
+        name="Configurer la FNE" 
+        parent="menu_fne_root"
+        action="action_fne_config_wizard"
+        sequence="1"
+    />
+    
+</odoo>

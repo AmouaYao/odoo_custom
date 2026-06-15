@@ -1,0 +1,1 @@
+from . import avoirs_point_of_sales
